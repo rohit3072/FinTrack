@@ -1,3 +1,4 @@
+import Transactions from "./pages/Transactions";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import Auth from "./pages/Auth";
 
@@ -47,7 +48,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
 
           <Route path="transactions"
-            element={<PlaceholderPage title="Transactions" />} />
+            element={<Transactions />} />
 
           <Route path="analytics"
             element={<PlaceholderPage title="Analytics" />} />

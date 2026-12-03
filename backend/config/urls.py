@@ -9,4 +9,4 @@ from rest_framework.response import Response
 def api_status(request):
     return Response({'status': 'success', 'message': 'FinTrack backend is connected!', 'version': '0.1.0'})
 
-urlpatterns = [path('admin/', admin.site.urls), path('api/status/', api_status), path('api/auth/', include('accounts.urls'))]
+urlpatterns = [path('admin/', admin.site.urls), path('api/status/', api_status), path('api/auth/', include('accounts.urls')), path('api/transactions/', include('transactions.urls'))]
