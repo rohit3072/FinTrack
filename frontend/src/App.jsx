@@ -1,3 +1,5 @@
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import Auth from "./pages/Auth";
 
 import {
   BrowserRouter,
@@ -37,7 +39,11 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<DashboardLayout />}>
+        <Route path="/login" element={<Auth key="login" />} />
+        <Route path="/register" element={<Auth key="register" register />} />
+
+        <Route element={<ProtectedRoute />}>
+<Route element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
 
           <Route path="transactions"
@@ -61,6 +67,7 @@ export default function App() {
           <Route path="*"
             element={<PlaceholderPage title="Page Not Found" />} />
         </Route>
+</Route>
       </Routes>
     </BrowserRouter>
   );

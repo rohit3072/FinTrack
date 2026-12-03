@@ -5,3 +5,5 @@ djangorestframework==3.18.3
 python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
+djangorestframework-simplejwt==5.5.1
+PyJWT>=2.10.1,<3
