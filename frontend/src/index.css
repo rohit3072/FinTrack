@@ -1,2 +1,16 @@
-
 @import "tailwindcss";
+:root { font-family: Inter, Arial, sans-serif; color-scheme: dark; background:#020617; color:#f8fafc; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { margin:0; min-width:320px; min-height:100vh; }
+button { cursor:pointer; }
+button:disabled { cursor:not-allowed; }
+* { scrollbar-width:thin; scrollbar-color:#334155 #020617; }
+::selection { background:#10b981; color:white; }
+/* Keep existing dark utilities intact and remap their palette in light mode. */
+:root[data-theme="light"] { color-scheme:light; background:#f1f5f9; color:#0f172a; --color-slate-950:#f1f5f9; --color-slate-900:#ffffff; --color-slate-800:#e2e8f0; --color-slate-600:#94a3b8; --color-slate-500:#64748b; --color-slate-400:#475569; --color-slate-300:#334155; --color-emerald-400:#047857; --color-blue-400:#1d4ed8; --color-rose-400:#be123c; --color-purple-400:#7e22ce; }
+:root[data-theme="light"] .text-white { color:#0f172a; }
+:root[data-theme="light"] .bg-emerald-500.text-white, :root[data-theme="light"] .bg-emerald-500 .text-white, :root[data-theme="light"] .bg-emerald-600.text-white { color:white; }
+:root[data-theme="light"] * { scrollbar-color:#cbd5e1 #f1f5f9; }
+aside nav { min-height:0; }
+aside nav a { padding-top:0.65rem; padding-bottom:0.65rem; }
+aside nav > p { margin-top:0.75rem; margin-bottom:0.65rem; }
+@media (max-height:850px) { aside > div:nth-last-child(2) { display:none; } }

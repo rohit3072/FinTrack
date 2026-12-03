@@ -1,83 +1,67 @@
 
-import { useEffect, useState } from 'react'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
-function App() {
-  const [status, setStatus] = useState('loading')
-  const [message, setMessage] = useState('')
-  const [version, setVersion] = useState('')
+import DashboardLayout from "./layouts/DashboardLayout";
+import Dashboard from "./pages/Dashboard";
 
-  useEffect(() => {
-    fetch('http://127.0.0.1:8003/api/status/')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Backend connection failed')
-        }
-        return response.json()
-      })
-      .then((data) => {
-        setStatus(data.status)
-        setMessage(data.message)
-        setVersion(data.version)
-      })
-      .catch(() => {
-        setStatus('error')
-        setMessage('Unable to connect to backend')
-      })
-  }, [])
-
+function PlaceholderPage({ title }) {
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <div className="text-center px-6">
+    <div>
+      <h1 className="text-3xl font-bold text-white">
+        {title}
+      </h1>
 
-        <h1 className="text-6xl font-bold text-emerald-400">
-          FinTrack
-        </h1>
+      <p className="mt-2 text-slate-400">
+        Manage your finances smarter with FinTrack.
+      </p>
 
-        <p className="text-xl text-slate-400 mt-4">
-          Smart Personal Finance Manager
+      <div className="mt-8 rounded-2xl border border-slate-800
+                      bg-slate-900 p-10 text-center">
+        <h2 className="text-xl font-semibold text-emerald-400">
+          {title}
+        </h2>
+
+        <p className="mt-3 text-slate-400">
+          This section is currently under development.
         </p>
-
-        <button className="mt-8 px-8 py-3 bg-emerald-500 text-white font-semibold rounded-xl hover:bg-emerald-600 transition">
-          Get Started
-        </button>
-
-        <div className="mt-8 bg-slate-900 border border-slate-800 rounded-xl p-5">
-
-          <div className="flex items-center justify-center gap-2">
-
-            <span
-              className={`w-3 h-3 rounded-full ${
-                status === 'success'
-                  ? 'bg-emerald-400 animate-pulse'
-                  : status === 'loading'
-                  ? 'bg-yellow-400'
-                  : 'bg-red-500'
-              }`}
-            />
-
-            <p className="text-slate-300 font-medium">
-              {status === 'loading'
-                ? 'Connecting to backend...'
-                : status === 'success'
-                ? 'Backend Connected'
-                : 'Backend Disconnected'}
-            </p>
-
-          </div>
-
-          <p className="text-sm text-slate-500 mt-2">
-            {message}
-          </p>
-
-        </div>
-
-        <p className="mt-6 text-sm text-slate-500">
-          FinTrack V{version || '0.1.0'} | Development Mode
-        </p>
-
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<DashboardLayout />}>
+          <Route index element={<Dashboard />} />
+
+          <Route path="transactions"
+            element={<PlaceholderPage title="Transactions" />} />
+
+          <Route path="analytics"
+            element={<PlaceholderPage title="Analytics" />} />
+
+          <Route path="budgets"
+            element={<PlaceholderPage title="Budgets" />} />
+
+          <Route path="savings"
+            element={<PlaceholderPage title="Savings Goals" />} />
+
+          <Route path="reports"
+            element={<PlaceholderPage title="Reports" />} />
+
+          <Route path="settings"
+            element={<PlaceholderPage title="Settings" />} />
+
+          <Route path="*"
+            element={<PlaceholderPage title="Page Not Found" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
