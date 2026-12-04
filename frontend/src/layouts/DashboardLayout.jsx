@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { Sun, Moon, UserRound, LogOut, ChevronDown } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -54,6 +54,7 @@ export default function DashboardLayout() {
               </section>}
             </div>
           </div>
+          <div className="mb-4"><Link to="/insights" className="text-sm font-semibold text-emerald-400">Smart insights →</Link></div>
           <Outlet context={{ theme, profile }} />
         </main>
       </div>

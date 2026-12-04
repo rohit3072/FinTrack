@@ -1,3 +1,4 @@
+import Insights from "./pages/Insights";
 import Planning from "./pages/Planning";
 import Analytics from "./pages/Analytics";
 import Transactions from "./pages/Transactions";
@@ -54,6 +55,7 @@ export default function App() {
 
           <Route path="analytics"
             element={<Analytics />} />
+          <Route path="insights" element={<Insights />} />
 
           <Route path="budgets"
             element={<Planning key="budgets" />} />
