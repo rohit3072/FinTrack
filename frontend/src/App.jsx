@@ -1,3 +1,4 @@
+import Planning from "./pages/Planning";
 import Analytics from "./pages/Analytics";
 import Transactions from "./pages/Transactions";
 import ProtectedRoute from "./components/common/ProtectedRoute";
@@ -55,10 +56,10 @@ export default function App() {
             element={<Analytics />} />
 
           <Route path="budgets"
-            element={<PlaceholderPage title="Budgets" />} />
+            element={<Planning key="budgets" />} />
 
           <Route path="savings"
-            element={<PlaceholderPage title="Savings Goals" />} />
+            element={<Planning key="goals" goals />} />
 
           <Route path="reports"
             element={<PlaceholderPage title="Reports" />} />
