@@ -1,3 +1,5 @@
+import Settings from "./pages/Settings";
+import Reports from "./pages/Reports";
 import Insights from "./pages/Insights";
 import Planning from "./pages/Planning";
 import Analytics from "./pages/Analytics";
@@ -64,10 +66,10 @@ export default function App() {
             element={<Planning key="goals" goals />} />
 
           <Route path="reports"
-            element={<PlaceholderPage title="Reports" />} />
+            element={<Reports />} />
 
           <Route path="settings"
-            element={<PlaceholderPage title="Settings" />} />
+            element={<Settings />} />
 
           <Route path="*"
             element={<PlaceholderPage title="Page Not Found" />} />

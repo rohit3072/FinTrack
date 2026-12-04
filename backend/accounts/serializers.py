@@ -10,7 +10,7 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ('id', 'username', 'email', 'first_name', 'last_name')
-        read_only_fields = fields
+        read_only_fields = ('id', 'username', 'email')
 
 class RegisterSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(required=True)

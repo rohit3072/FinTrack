@@ -57,3 +57,10 @@ export async function logoutSession() {
     return response.ok;
   } catch { return false; } finally { clearSession(); }
 }
+
+export async function updateAccount(endpoint, payload, method='POST') {
+ if (!session) throw new Error('Please sign in.');
+ const send=token=>fetch(`${base}/auth/${endpoint}/`,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ let response=await send(session.access); if(response.status===401) response=await send(await refreshSession());
+ const data=await response.json().catch(()=>null); if(!response.ok) throw new Error(describe(data)||`Request failed (${response.status}).`); return data;
+}

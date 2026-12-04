@@ -1,6 +1,7 @@
 
 import {
   Wallet,
+  Sparkles,
   LayoutDashboard,
   ArrowLeftRight,
   ChartPie,
@@ -19,6 +20,7 @@ const menuItems = [
   { name: "Analytics", icon: ChartPie, path: "/analytics" },
   { name: "Budgets", icon: Wallet, path: "/budgets" },
   { name: "Savings Goals", icon: Target, path: "/savings" },
+  { name: "Smart Insights", icon: Sparkles, path: "/insights" },
   { name: "Reports", icon: FileText, path: "/reports" },
 ];
 
@@ -129,7 +131,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
         <div className="border-t border-slate-800 p-5">
           <p className="text-xs text-slate-500">
-            FinTrack v0.2.0
+            FinTrack v3.0.0
           </p>
         </div>
       </aside>

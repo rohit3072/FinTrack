@@ -43,3 +43,16 @@ class AuthenticationTests(APITestCase):
 
     def test_status_public(self):
         self.assertEqual(self.client.get('/api/status/').status_code, 200)
+
+    def test_account_settings(self):
+        self.register()
+        user = get_user_model().objects.get(username=self.data['username'])
+        self.client.force_authenticate(user=user)
+        response = self.client.patch('/api/auth/profile/', {'first_name': 'Updated', 'username': 'other'}, format='json')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['first_name'], 'Updated')
+        self.assertEqual(response.data['username'], self.data['username'])
+        self.assertEqual(self.client.post('/api/auth/password/', {'current_password': 'wrong', 'new_password': 'New!VioletRiver48'}, format='json').status_code, 400)
+        self.assertEqual(self.client.post('/api/auth/password/', {'current_password': self.data['password'], 'new_password': 'New!VioletRiver48'}, format='json').status_code, 204)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password('New!VioletRiver48'))

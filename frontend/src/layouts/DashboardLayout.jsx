@@ -1,5 +1,6 @@
+import Notifications from "../pages/Notifications";
 import { useEffect, useState } from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Sun, Moon, UserRound, LogOut, ChevronDown } from 'lucide-react';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -37,7 +38,7 @@ export default function DashboardLayout() {
     <div className="min-h-screen bg-slate-950 text-white">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="min-h-screen min-w-0 lg:ml-64">
-        <Header onMenuClick={() => setSidebarOpen(true)} />
+        <Header onMenuClick={() => setSidebarOpen(true)} notifications={profile?.username && <Notifications key={profile.username} account={profile.username} />} />
         <main className="p-4 sm:p-6 lg:p-8">
           <div className="mb-5 flex flex-wrap justify-end gap-3">
             <button type="button" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
@@ -54,8 +55,8 @@ export default function DashboardLayout() {
               </section>}
             </div>
           </div>
-          <div className="mb-4"><Link to="/insights" className="text-sm font-semibold text-emerald-400">Smart insights →</Link></div>
-          <Outlet context={{ theme, profile }} />
+          
+          <Outlet context={{ theme, profile, setTheme, setProfile }} />
         </main>
       </div>
     </div>
